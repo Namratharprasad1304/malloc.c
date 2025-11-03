@@ -1,0 +1,22 @@
+#include <stdlib.h> // For malloc and free
+
+int main() {
+    int *num1 = (int*)malloc(sizeof(int)); // Allocate memory for one integer
+    int *num2 = (int*)malloc(sizeof(int)); // Allocate memory for another integer
+    
+    // Check if memory allocation was successful
+    if (num1 == NULL || num2 == NULL) {
+        return 1; // Indicate an error
+    }
+
+    *num1 = 5; // Assign value to the dynamically allocated integer
+    *num2 = 10; // Assign value to the second dynamically allocated integer
+
+    int sum = *num1 + *num2; // Perform addition
+
+    // Free the dynamically allocated memory
+    free(num1);
+    free(num2);
+
+    return 0; // Indicate successful execution
+}
